@@ -896,3 +896,32 @@ input:focus { border-color: var(--green); outline: 2px solid rgba(30, 69, 53, 0.
 .reach-card li { font-size: 0.97rem; line-height: 1.5; }
 .reach-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
 @media (max-width: 900px) { .reach-grid { grid-template-columns: 1fr; } }
+
+/* How to reach page */
+.reach-page { max-width: var(--wrap); }
+.reach-page > p, .reach-page > h2 { max-width: 760px; }
+.reach-map { margin: 1.5rem 0 2rem; }
+.reach-map svg { width: 100%; height: auto; display: block; }
+.reach-map figcaption { font-size: var(--step--1); color: var(--muted); margin-top: 0.4rem; }
+.rm-road { fill: none; stroke: #2E6B45; stroke-width: 5; stroke-linecap: round; }
+.rm-thin { stroke-width: 3; stroke-dasharray: 2 0; opacity: .7; }
+.rm-rail { fill: none; stroke: #1D6E80; stroke-width: 4; stroke-dasharray: 10 6; stroke-linecap: round; }
+.rm-place circle { fill: #fff; stroke: #2E6B45; stroke-width: 3; }
+.rm-place text { font: 600 15px var(--font-body, sans-serif); fill: #1f2a24; }
+.rm-place .rm-km, .rm-km { font: 500 13px var(--font-body, sans-serif); fill: #5b6660; }
+.rm-big circle { fill: #2E6B45; }
+.rm-air-t, .rm-air text { font: 600 13px var(--font-body, sans-serif); fill: #B4531F; }
+.rm-rail-st rect { fill: #1D6E80; }
+.rm-hotel circle { fill: #B4531F; stroke: #fff; stroke-width: 4; }
+.rm-hotel text { font: 700 15px var(--font-body, sans-serif); fill: #fff; }
+.rm-hotel-label { font: 700 16px var(--font-display, serif); fill: #1f2a24; }
+.rm-note { font: italic 13px var(--font-body, sans-serif); fill: #2E6B45; opacity: .7; }
+.rm-legend { font: 500 13px var(--font-body, sans-serif); fill: #1f2a24; }
+.reach-dirs { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.5rem; align-items: start; }
+.reach-dirs .map-wrap iframe { width: 100%; height: 360px; border: 0; border-radius: var(--radius-sm); }
+.dir-links { list-style: none; padding: 0; margin: 0.6rem 0 1rem; display: grid; gap: 0.5rem; }
+.dir-links a { display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.9rem; border: 1.5px solid var(--line); border-radius: 0.6rem; text-decoration: none; font-weight: 600; color: var(--ink); background: var(--paper); }
+.dir-links a:hover, .dir-links a:focus-visible { border-color: var(--green); color: var(--green); }
+.dir-links i { width: 1.2rem; text-align: center; color: var(--green); }
+.reach-landmark { font-size: 0.95rem; }
+@media (max-width: 900px) { .reach-dirs { grid-template-columns: 1fr; } }
