@@ -883,3 +883,16 @@ input:focus { border-color: var(--green); outline: 2px solid rgba(30, 69, 53, 0.
 }
 .footer-credit .nowrap { white-space: nowrap; }
 .price-peak { display: block; width: fit-content; margin-left: auto; font-size: 0.75rem; font-weight: 700; color: #fff; background: #B4531F; border-radius: 999px; padding: 0.1rem 0.55rem; margin-bottom: 0.25rem; }
+
+/* How to reach */
+.reach { max-width: var(--wrap); margin: 0 auto; padding: 4.5rem var(--gutter) 1rem; }
+.reach-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 1.5rem; }
+.reach-card { background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--green); border-radius: var(--radius-sm); padding: 1.3rem 1.4rem 1.4rem; }
+.reach-card:nth-child(2) { border-top-color: #1D6E80; }
+.reach-card:nth-child(3) { border-top-color: #B4531F; }
+.reach-card h3 { display: flex; align-items: center; gap: 0.6rem; font-size: var(--step-1); margin: 0 0 0.9rem; }
+.reach-card h3 i { width: 2.2rem; height: 2.2rem; display: inline-grid; place-items: center; border-radius: 50%; background: var(--mist); color: var(--green); font-size: 1rem; }
+.reach-card ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.7rem; }
+.reach-card li { font-size: 0.97rem; line-height: 1.5; }
+.reach-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+@media (max-width: 900px) { .reach-grid { grid-template-columns: 1fr; } }
