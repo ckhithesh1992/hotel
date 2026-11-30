@@ -16,6 +16,13 @@ const POLICIES = [
     { title: 'Groups and events', text: 'Booking several rooms or the event hall? Message us and we will plan it with you.' }
 ];
 
+// ===== Peak season =====
+// Room prices are multiplied by `factor` for every night from `from` to `to` (both nights included).
+// Keep this list the same as PEAK_SEASONS in the Apps Script projects.
+const PEAK_SEASONS = [
+    { from: '2026-12-10', to: '2027-01-05', factor: 2, prices: { 5: 10000 }, label: '10 Dec to 5 Jan' }   // prices: fixed nightly price for a room type
+];
+
 // ===== Rooms =====
 // price: per room per night, GST included. guests: maximum guests per room.
 // stock: how many rooms of this type the hotel has (26 in all, including the 2 suites). The website also asks the
@@ -127,6 +134,44 @@ function nights() {
     return Math.max(0, Math.round(diff / 86400000));
 }
 
+function nextDay(iso) {
+    const d = new Date(iso + 'T00:00:00Z');
+    d.setUTCDate(d.getUTCDate() + 1);
+    return d.toISOString().slice(0, 10);
+}
+
+function seasonOn(iso) {
+    return PEAK_SEASONS.find(p => iso >= p.from && iso <= p.to);
+}
+
+// Price of one room for one night.
+function nightRate(room, iso) {
+    const p = seasonOn(iso);
+    if (!p) return room.price;
+    return p.prices && p.prices[room.id] ? p.prices[room.id] : room.price * p.factor;
+}
+
+// Price of one room for the whole stay (or one night at the normal price if no dates yet).
+function stayCost(room) {
+    if (nights() < 1) return room.price;
+    let total = 0;
+    for (let d = stay.checkIn; d < stay.checkOut; d = nextDay(d)) total += nightRate(room, d);
+    return total;
+}
+
+function peakNights() {
+    if (nights() < 1) return 0;
+    let c = 0;
+    for (let d = stay.checkIn; d < stay.checkOut; d = nextDay(d)) if (seasonOn(d)) c++;
+    return c;
+}
+
+// Peak seasons that have not ended yet, for the notes on the page.
+function upcomingSeasons() {
+    const today = isoDate(new Date());
+    return PEAK_SEASONS.filter(p => p.to >= today);
+}
+
 function totalGuests() {
     return (Number(stay.adults) || 0) + (Number(stay.children) || 0);
 }
@@ -149,7 +194,7 @@ function capacity() {
 function totals() {
     // Prices include GST, so the GST part is worked back out of the total.
     const n = Math.max(1, nights());
-    const total = cartRooms().reduce((s, x) => s + x.room.price * x.qty * n, 0);
+    const total = cartRooms().reduce((s, x) => s + stayCost(x.room) * x.qty, 0);
     const gst = Math.round((total - total / (1 + GST_RATE)) * 100) / 100;
     return { nights: n, subtotal: Math.round((total - gst) * 100) / 100, gst, total };
 }
@@ -302,13 +347,20 @@ function renderRooms() {
     const n = nights();
     const g = totalGuests();
     const intro = document.getElementById('roomsIntro');
+    const seasonNote = upcomingSeasons().map(p => ` Peak season prices (about ${p.factor === 2 ? 'double' : p.factor + ' times'} the usual rate) apply to nights from ${p.label}.`).join('');
+    const pk = peakNights();
     intro.textContent = n > 0
-        ? `Prices for ${formatDate(stay.checkIn)} to ${formatDate(stay.checkOut)}, ${n} night${n > 1 ? 's' : ''}, GST included.`
-        : 'Prices are per room per night, GST included.';
+        ? `Prices for ${formatDate(stay.checkIn)} to ${formatDate(stay.checkOut)}, ${n} night${n > 1 ? 's' : ''}, GST included.` +
+          (pk ? ` ${pk === n ? 'All' : pk} of these nights ${pk === 1 ? 'is' : 'are'} in the peak season, so the prices below are higher.` : seasonNote)
+        : 'Prices are per room per night, GST included.' + seasonNote;
 
     list.innerHTML = rooms.map(room => {
         const qty = cart[room.id] || 0;
-        const stayPrice = n > 0 ? `<span class="price-stay">₹${formatINR(room.price * n)} for ${n} night${n > 1 ? 's' : ''}</span>` : '';
+        const cost = stayCost(room);
+        const allPeak = n > 0 && pk === n;
+        const rate = allPeak ? nightRate(room, stay.checkIn) : room.price;
+        const stayPrice = n > 0 ? `<span class="price-stay">₹${formatINR(cost)} for ${n} night${n > 1 ? 's' : ''}</span>` : '';
+        const peakTag = pk > 0 ? `<span class="price-peak">Peak season price</span>` : '';
         const free = freeRooms(room);
         const fit = room.guests >= g || g === 0
             ? `Sleeps ${room.guests}`
@@ -330,8 +382,9 @@ function renderRooms() {
             </div>
             <div class="room-buy">
                 <div class="price">
-                    <span class="price-amount">₹${formatINR(room.price)}</span>
-                    <span class="price-unit">per room per night</span>
+                    ${peakTag}
+                    <span class="price-amount">₹${formatINR(rate)}</span>
+                    <span class="price-unit">per room per night${pk > 0 && !allPeak ? ' (normal nights)' : ''}</span>
                     ${stayPrice}
                 </div>
                 ${qty > 0 ? `
@@ -402,9 +455,9 @@ function renderCart() {
                 <img src="${img(room.photos[0], true)}" alt="">
                 <div>
                     <h3>${qty} × ${escapeHTML(room.name)}</h3>
-                    <p>₹${formatINR(room.price)} × ${qty} room${qty > 1 ? 's' : ''} × ${t.nights} night${t.nights > 1 ? 's' : ''}</p>
+                    <p>₹${formatINR(stayCost(room))} for ${t.nights} night${t.nights > 1 ? 's' : ''} × ${qty} room${qty > 1 ? 's' : ''}${peakNights() ? ', peak season' : ''}</p>
                 </div>
-                <div class="line-total">₹${formatINR(room.price * qty * t.nights)}</div>
+                <div class="line-total">₹${formatINR(stayCost(room) * qty)}</div>
             </div>`).join('');
 
     document.getElementById('subtotal').textContent = `₹${formatINR(t.subtotal)}`;
@@ -500,7 +553,7 @@ async function proceedToBook() {
         nights: t.nights,
         adults: Number(stay.adults),
         children: Number(stay.children),
-        items: items.map(({ room, qty }) => ({ roomId: room.id, roomName: room.name, qty, price: room.price, total: room.price * qty * t.nights })),
+        items: items.map(({ room, qty }) => ({ roomId: room.id, roomName: room.name, qty, price: Math.round(stayCost(room) / t.nights), total: stayCost(room) * qty })),
         subtotal: t.subtotal,
         tax: t.gst,
         total: t.total,

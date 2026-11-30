@@ -882,3 +882,4 @@ input:focus { border-color: var(--green); outline: 2px solid rgba(30, 69, 53, 0.
     border-top: 1px solid rgba(255,255,255,.14); opacity: 0.8; text-align: center;
 }
 .footer-credit .nowrap { white-space: nowrap; }
+.price-peak { display: block; width: fit-content; margin-left: auto; font-size: 0.75rem; font-weight: 700; color: #fff; background: #B4531F; border-radius: 999px; padding: 0.1rem 0.55rem; margin-bottom: 0.25rem; }
