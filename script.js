@@ -60,14 +60,14 @@ const rooms = [
     {
         id: 4, name: 'Four Bedded Family Room', price: 4000, guests: 4,
         bed: 'Four beds', size: '250 sq ft', stock: 1,
-        photos: ['Dormitory_Type_I', 'Bathroom_01', 'Passage_02'],
+        photos: ['Dormitory_Type_I', 'room-four-bed', 'Bathroom_01', 'Passage_02'],
         description: 'One room with four beds, for a family or a group of four.',
         features: ['Four beds', 'TV', 'WiFi', 'Bathroom']
     },
     {
         id: 5, name: 'Seven Bedded Family Room', price: 7000, guests: 7,
         bed: 'Seven beds', size: '450 sq ft', stock: 1,
-        photos: ['Dormitory_Type_II', 'Bathroom_01', 'Passage_02'],
+        photos: ['Dormitory_Type_II', 'room-seven-bed-a', 'room-seven-bed-b', 'Bathroom_01'],
         description: 'A large family room with seven beds, so the whole group stays together.',
         features: ['Seven beds', 'TV', 'WiFi', 'Bathroom']
     }
