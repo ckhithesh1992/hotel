@@ -786,6 +786,7 @@ let lbPhotos = [];
 let lbIndex = 0;
 
 function renderGallery() {
+    if (!document.getElementById('galleryGrid')) return;
     document.getElementById('galleryGrid').innerHTML = GALLERY.map(([stem, cap], i) => `
         <button type="button" data-gallery="${i}" aria-label="Open photo: ${cap}">
             <img src="${img(stem, true)}" alt="${cap}" loading="lazy">
@@ -841,7 +842,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    document.getElementById('galleryGrid').addEventListener('click', e => {
+    if (document.getElementById('galleryGrid')) document.getElementById('galleryGrid').addEventListener('click', e => {
         const b = e.target.closest('[data-gallery]');
         if (b) openLightbox(GALLERY, Number(b.dataset.gallery));
     });

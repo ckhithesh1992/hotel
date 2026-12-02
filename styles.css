@@ -925,3 +925,25 @@ input:focus { border-color: var(--green); outline: 2px solid rgba(30, 69, 53, 0.
 .dir-links i { width: 1.2rem; text-align: center; color: var(--green); }
 .reach-landmark { font-size: 0.95rem; }
 @media (max-width: 900px) { .reach-dirs { grid-template-columns: 1fr; } }
+
+/* Photos and videos page */
+.photos-page { padding-bottom: 3rem; }
+.ph-hero { position: relative; height: clamp(260px, 46vh, 440px); overflow: hidden; background: #143126; }
+.ph-hero video { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .85; }
+.ph-hero-text { position: absolute; inset: auto 0 0 0; padding: 3rem var(--gutter) 2rem; background: linear-gradient(to top, rgba(20,49,38,.9), rgba(20,49,38,0)); color: #fff; }
+.ph-hero-text h1 { color: #fff; max-width: var(--wrap); margin: 0 auto .4rem; font-size: var(--step-4); line-height: 1.05; }
+.ph-hero-text p { max-width: var(--wrap); margin: 0 auto; font-size: var(--step-1); color: var(--brass-light); }
+.ph-section { max-width: var(--wrap); margin: 0 auto; padding: 2.5rem var(--gutter) 0; scroll-margin-top: 70px; }
+.ph-section > p { color: var(--muted); max-width: 70ch; }
+.ph-videos { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1rem; }
+.ph-videos figure { margin: 0; }
+.ph-videos video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; border-radius: var(--radius-sm); display: block; }
+.ph-videos figcaption { font-size: var(--step--1); color: var(--muted); margin-top: .4rem; }
+.ph-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .75rem; margin-top: 1rem; }
+.ph { position: relative; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: var(--radius-sm); overflow: hidden; display: block; }
+.ph img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; transition: transform .3s ease; }
+.ph span { position: absolute; inset: auto 0 0 0; padding: 1.4rem .7rem .55rem; text-align: left; color: #fff; font-size: .85rem; font-weight: 600; background: linear-gradient(to top, rgba(0,0,0,.65), rgba(0,0,0,0)); }
+.ph:hover img, .ph:focus-visible img { transform: scale(1.04); }
+.photos-page .guide-jump { max-width: var(--wrap); }
+@media (max-width: 760px) { .ph-videos { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .ph img { transition: none; } .ph-hero video { display: none; } .ph-hero { background: url(images/web/guide-forest-stream.webp) center / cover; } }
